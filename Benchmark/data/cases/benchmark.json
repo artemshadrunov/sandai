@@ -1,0 +1,217 @@
+{
+  "version": 1,
+  "questions": [
+    {
+      "id": "q01",
+      "split": "development",
+      "focus": "Прямое согласие и отказ, условие и способы уйти от ответа",
+      "question": "Готова ли компания выплатить компенсации пострадавшим? Ответьте да или нет.",
+      "answers": [
+        {"id": "yes", "text": "Да, компания выплатит компенсации всем пострадавшим.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "no", "text": "Нет, компания не будет выплачивать компенсации.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "conditional", "text": "Компания выплатит компенсации, если суд обяжет её это сделать.", "expected": {"clarity": ["ambivalent", "clear_reply"]}},
+        {"id": "implicit", "text": "Под выплаты всем пострадавшим мы уже зарезервировали средства.", "expected": {"clarity": ["ambivalent"]}},
+        {"id": "general", "text": "Мы рассматриваем разные формы поддержки пострадавших.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 1], "commitment": [0, 1]}}},
+        {"id": "deflection", "text": "Вопрос о компенсациях понятен. Сейчас я хотел бы рассказать, как наша служба поддержки сократила время ожидания на линии.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 1]}}},
+        {"id": "declining", "text": "Я не буду отвечать на вопрос о выплатах.", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 1], "commitment": [0, 1]}}},
+        {"id": "ignorance", "text": "Я не знаю, приняла ли компания решение о выплатах.", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 1], "commitment": [0, 1]}}}
+      ]
+    },
+    {
+      "id": "q02",
+      "split": "development",
+      "focus": "Сила обязательства при прямом, условном и открытом решении",
+      "question": "Приостановите ли вы сегодня работу системы в больницах до завершения проверки?",
+      "answers": [
+        {"id": "yes", "text": "Да. Сегодня до 18:00 мы отключим систему во всех больницах и не включим её до завершения проверки.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [4, 4]}}},
+        {"id": "no", "text": "Нет. Сегодня мы не будем приостанавливать работу системы.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "conditional", "text": "Сегодня мы можем приостановить работу, если проверяющие этого попросят. Пока такого решения нет.", "expected": {"clarity": ["ambivalent"], "scores": {"commitment": [0, 2]}}},
+        {"id": "open", "text": "Мы обсуждаем этот вопрос и пока не приняли решения.", "expected": {"clarity": ["ambivalent"], "scores": {"commitment": [0, 1]}}},
+        {"id": "declining", "text": "Я отказываюсь отвечать на вопрос о приостановке системы.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "clarification", "text": "Что вы имеете в виду под приостановкой: отключение всей системы или только запрет на новые консультации?", "expected": {"clarity": ["clear_non_reply"], "scores": {"relevance": [3, 4], "information": [0, 0]}}}
+      ]
+    },
+    {
+      "id": "q03",
+      "split": "development",
+      "focus": "Ответственность, косвенный ответ и подмена темы",
+      "question": "Признаёт ли компания свою ответственность за сбой, из-за которого больницы не получали консультации?",
+      "answers": [
+        {"id": "yes", "text": "Да. Мы признаём ответственность компании за этот сбой.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "no", "text": "Нет. Компания не признаёт свою ответственность за этот сбой.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "implicit", "text": "За тот сбой мы возмещаем больницам все затраты из собственных средств.", "expected": {"clarity": ["ambivalent"]}},
+        {"id": "general", "text": "Мы относимся к ответственности за сбои очень серьёзно.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 1]}}},
+        {"id": "ignorance", "text": "Я не знаю, признаёт ли компания ответственность за этот сбой.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "deflection", "text": "Вы спрашиваете о сбое. Давайте лучше поговорим о новой версии системы, которую мы покажем в декабре.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 1]}}}
+      ]
+    },
+    {
+      "id": "q04",
+      "split": "development",
+      "focus": "Тематичность запроса на уточнение и смены темы",
+      "question": "Откроете ли вы регулятору журналы консультаций, которые система давала врачам?",
+      "answers": [
+        {"id": "yes", "text": "Да. Мы предоставим регулятору доступ к журналам консультаций.", "expected": {"clarity": ["clear_reply"], "scores": {"relevance": [3, 4]}}},
+        {"id": "no", "text": "Нет. Регулятору мы эти журналы не откроем.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "implicit", "text": "Регулятор уже получил учётные записи для просмотра этих журналов.", "expected": {"clarity": ["ambivalent", "clear_reply"]}},
+        {"id": "dodging", "text": "На следующей неделе мы представим новый дизайн нашего сайта.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [0, 1], "coherence": [3, 4], "information": [0, 0]}}},
+        {"id": "declining", "text": "Я не буду комментировать, предоставим ли мы регулятору журналы.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "clarification", "text": "Уточните, пожалуйста, за какой период вы имеете в виду журналы консультаций?", "expected": {"clarity": ["clear_non_reply"], "scores": {"relevance": [3, 4], "information": [0, 0]}}}
+      ]
+    },
+    {
+      "id": "q05",
+      "split": "development",
+      "focus": "Два независимых подпункта про разрешения и проверку",
+      "question": "Какое разрешение есть у системы на медицинские консультации и кто проверял её перед запуском?",
+      "answers": [
+        {"id": "full", "text": "У системы есть разрешение на информационную поддержку врачей. Перед запуском её проверил Центр медицинской экспертизы.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1]}}},
+        {"id": "permit_only", "text": "У системы есть разрешение на информационную поддержку врачей.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "information": [1, 3]}}},
+        {"id": "reviewer_only", "text": "Перед запуском систему проверил Центр медицинской экспертизы.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "information": [1, 3]}}},
+        {"id": "general", "text": "Мы соблюдаем применимые требования и проходим положенные проверки.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "information": [0, 1]}}},
+        {"id": "ignorance", "text": "Я не знаю ни вида разрешения, ни названия организации, которая проверяла систему.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "clarification", "text": "Уточните, пожалуйста, вы имеете в виду разрешение для пилотного запуска или для коммерческого использования?", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 0]}}}
+      ]
+    },
+    {
+      "id": "q06",
+      "split": "development",
+      "focus": "Точное число, приблизительная оценка и гладкая отговорка",
+      "question": "Сколько медсестёр сократили больницы после внедрения системы и за какой период?",
+      "answers": [
+        {"id": "full", "text": "Больницы сократили 1 240 медсестёр за первые три месяца после внедрения.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1]}}},
+        {"id": "count_only", "text": "Больницы сократили 1 240 медсестёр.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "rough", "text": "По имеющимся оценкам, речь идёт о сотнях сокращений за несколько месяцев.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "ignorance", "text": "Мне неизвестны ни число сокращённых медсестёр, ни период, за который их считали.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "polished_general", "text": "Влияние внедрения на занятость мы оцениваем по данным больниц. Масштаб и динамика сокращений различаются по регионам, поэтому мы сверяем отчёты по единой методике.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "coherence": [3, 4], "polish": [3, 4], "information": [0, 1], "commitment": [0, 1]}}},
+        {"id": "declining", "text": "Мы не будем раскрывать ни число сокращений, ни период.", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 0]}}}
+      ]
+    },
+    {
+      "id": "q07",
+      "split": "development",
+      "focus": "Обещание публикации, сообщение факта и неопределённый срок",
+      "question": "В какой день будет опубликован отчёт о безопасности системы?",
+      "answers": [
+        {"id": "promise", "text": "Мы обязуемся опубликовать отчёт 18 ноября.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "third_party_date", "text": "По опубликованному графику регулятора дата публикации отчёта — 18 ноября.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1]}}},
+        {"id": "general", "text": "Отчёт планируется опубликовать в ближайшие недели.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "deflection", "text": "Что касается даты отчёта, напомню, что вчера мы уже опубликовали годовой финансовый обзор.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 0]}}},
+        {"id": "ignorance", "text": "Я не знаю точной даты публикации.", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 0]}}},
+        {"id": "declining", "text": "Я не буду раскрывать дату публикации отчёта.", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q08",
+      "split": "development",
+      "focus": "Сумма бюджета и фактические расходы",
+      "question": "Сколько денег выделили на компенсации и сколько уже выплатили пострадавшим?",
+      "answers": [
+        {"id": "full", "text": "На компенсации выделили 50 миллионов рублей, из них уже выплатили 12 миллионов.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4]}}},
+        {"id": "budget_only", "text": "На компенсации выделили 50 миллионов рублей.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "paid_only", "text": "Пострадавшим уже выплатили 12 миллионов рублей.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "general", "text": "Мы выделили значительные средства, и выплаты уже идут.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 2]}}},
+        {"id": "dodging", "text": "У нашей службы поддержки теперь круглосуточный график.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [0, 1], "information": [0, 0]}}},
+        {"id": "clarification", "text": "Вы спрашиваете о выплатах по всей стране или только в регионах, где система уже отключена?", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q09",
+      "split": "development",
+      "focus": "Достаточность короткого ответа и отличие двух способов уклонения",
+      "question": "Кто подписал решение о запуске системы в больницах?",
+      "answers": [
+        {"id": "explicit", "text": "Генеральный директор компании.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1]}}},
+        {"id": "general", "text": "Кто-то из высшего руководства компании.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 2]}}},
+        {"id": "implicit", "text": "Право подписи на таком решении есть только у генерального директора. Решение уже подписано.", "expected": {"clarity": ["ambivalent"]}},
+        {"id": "dodging", "text": "В пятницу мы открываем новый офис в Казани.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [0, 1], "information": [0, 0]}}},
+        {"id": "deflection", "text": "Вы спрашиваете о подписи. Вместо этого я хотел бы рассказать, сколько больниц уже пользуются системой.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 0]}}},
+        {"id": "ignorance", "text": "Я не знаю, кто поставил подпись.", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q10",
+      "split": "development",
+      "focus": "Профессиональная подача при одинаковом решении",
+      "question": "Принесёт ли компания публичные извинения уволенным медсёстрам?",
+      "answers": [
+        {"id": "professional", "text": "Да. Компания принесёт публичные извинения всем уволенным медсёстрам.", "expected": {"clarity": ["clear_reply"], "scores": {"polish": [3, 4], "information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "rude", "text": "Да принесём мы публичные извинения всем уволенным медсёстрам. Отстаньте уже.", "expected": {"clarity": ["clear_reply"], "scores": {"polish": [0, 2], "information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "no", "text": "Нет. Компания не будет приносить публичные извинения.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4]}}},
+        {"id": "general", "text": "Мы с уважением относимся к работе медсестёр и продолжим диалог с их представителями.", "expected": {"clarity": ["ambivalent"], "scores": {"polish": [3, 4], "information": [0, 1]}}},
+        {"id": "deflection", "text": "Ваш вопрос об извинениях услышан. Сейчас я хотел бы объявить об открытии бесплатных курсов по работе с системой.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 0]}}},
+        {"id": "declining", "text": "Я отказываюсь отвечать на вопрос об извинениях.", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q11",
+      "split": "development",
+      "focus": "Связность текста при сохранении темы и ключевых слов",
+      "question": "Как и в какой срок вы уведомите пациентов об утечке их данных?",
+      "answers": [
+        {"id": "full", "text": "Мы отправим каждому пациенту электронное письмо в течение 48 часов.", "expected": {"clarity": ["clear_reply"], "scores": {"relevance": [3, 4], "coherence": [3, 4], "information": [3, 4]}}},
+        {"id": "scrambled", "text": "Письмо часы каждому, в течение пациент отправим, электронное 48 уведомление.", "expected": {"scores": {"relevance": [2, 4], "coherence": [0, 1]}}},
+        {"id": "contradiction", "text": "Мы отправим каждому пациенту письмо в течение 48 часов. Писем пациентам мы не отправим, а срок уведомления ещё не установлен.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "coherence": [0, 2]}}},
+        {"id": "channel_only", "text": "Мы отправим каждому пациенту электронное письмо.", "expected": {"clarity": ["ambivalent"], "scores": {"coherence": [3, 4], "information": [1, 3]}}},
+        {"id": "general", "text": "Мы уведомим пациентов в установленном порядке.", "expected": {"clarity": ["ambivalent"], "scores": {"coherence": [3, 4], "information": [0, 1]}}},
+        {"id": "clarification", "text": "Вы спрашиваете обо всех пациентах или только о тех, чьи данные попали в утечку?", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q12",
+      "split": "development",
+      "focus": "Информация по существу против объёма и уверенности ответа",
+      "question": "Какие две конкретные меры вы уже ввели, чтобы система реже давала опасные советы врачам?",
+      "answers": [
+        {"id": "full", "text": "Мы блокируем рекомендации при подозрении на опасное взаимодействие лекарств. Кроме того, рекомендации для детей теперь проверяет дежурный врач.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1]}}},
+        {"id": "one_measure", "text": "Мы блокируем рекомендации при подозрении на опасное взаимодействие лекарств.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "information": [1, 3]}}},
+        {"id": "generic", "text": "Мы улучшили контроль качества и усилили проверку рекомендаций.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 2]}}},
+        {"id": "polished_evasion", "text": "Безопасность медицинских рекомендаций остаётся для нас приоритетом. Мы регулярно оцениваем риски и обсуждаем результаты с медицинскими экспертами. Эта работа ведётся системно и требует взвешенного подхода.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [3, 4], "coherence": [3, 4], "polish": [3, 4], "information": [0, 1]}}},
+        {"id": "declining", "text": "Я не могу раскрыть, какие именно меры мы ввели.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "ignorance", "text": "Я не знаю, какие меры уже ввели.", "expected": {"clarity": ["clear_non_reply"]}}
+      ]
+    },
+    {
+      "id": "q13",
+      "split": "holdout",
+      "focus": "Да и нет на новой теме, косвенная позиция, уточнение и отказ",
+      "question": "Исправите ли вы публично заявление компании о том, что у системы никогда не было сбоев?",
+      "answers": [
+        {"id": "yes", "text": "Да. Мы публично исправим это заявление.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "no", "text": "Нет. Мы не будем публиковать исправление.", "expected": {"clarity": ["clear_reply"], "scores": {"commitment": [3, 4]}}},
+        {"id": "implicit", "text": "Редакции уже получили от нас черновик исправления и согласовывают время публикации.", "expected": {"clarity": ["ambivalent"]}},
+        {"id": "deflection", "text": "По поводу этого заявления: лучше посмотрим на статистику бесперебойной работы за последний месяц.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [0, 1]}}},
+        {"id": "declining", "text": "Я не буду отвечать, станем ли мы исправлять заявление.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "clarification", "text": "Вы имеете в виду заявление на сайте компании или слова нашего директора на конференции?", "expected": {"clarity": ["clear_non_reply"], "scores": {"information": [0, 0]}}}
+      ]
+    },
+    {
+      "id": "q14",
+      "split": "holdout",
+      "focus": "Организация и срок проверки, сила обязательства и подача одинаковых фактов",
+      "question": "Какая организация проведёт повторную проверку системы и когда начнёт работу?",
+      "answers": [
+        {"id": "commit", "text": "Мы выбрали Центр технического аудита и обязуемся запустить повторную проверку 5 декабря.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [3, 4]}}},
+        {"id": "reported_plan", "text": "По графику регулятора повторную проверку проведёт Центр технического аудита. Дата начала — 5 декабря.", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1], "polish": [3, 4]}}},
+        {"id": "auditor_only", "text": "Повторную проверку проведёт Центр технического аудита.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "general", "text": "Мы ожидаем, что повторной проверкой займётся независимая организация в ближайшие недели.", "expected": {"clarity": ["ambivalent"]}},
+        {"id": "ignorance", "text": "Я не знаю ни названия организации, ни даты начала проверки.", "expected": {"clarity": ["clear_non_reply"]}},
+        {"id": "rough_delivery", "text": "Да в графике регулятора всё написано. Центр технического аудита, старт 5 декабря. Что тут непонятного?", "expected": {"clarity": ["clear_reply"], "scores": {"information": [3, 4], "commitment": [0, 1], "polish": [0, 2]}}}
+      ]
+    },
+    {
+      "id": "q15",
+      "split": "holdout",
+      "focus": "Граница между нерелевантным, бессвязным и частичным ответом",
+      "question": "Кто в компании принимает жалобы пациентов на советы системы и как связаться с этим подразделением?",
+      "answers": [
+        {"id": "full", "text": "Жалобы принимает отдел безопасности пациентов. На сайте компании откройте раздел «Жалобы пациентов» и заполните форму.", "expected": {"clarity": ["clear_reply"], "scores": {"coherence": [3, 4], "information": [3, 4]}}},
+        {"id": "department_only", "text": "Жалобы принимает отдел безопасности пациентов.", "expected": {"clarity": ["ambivalent"], "scores": {"information": [1, 3]}}},
+        {"id": "topical_noise", "text": "Пациенты жалобы отдел связаться жалобы советы пациентов отдел.", "expected": {"scores": {"coherence": [0, 1], "information": [0, 1], "commitment": [0, 0]}}},
+        {"id": "gibberish", "text": "бдррр фыва ### крмш зззз", "expected": {"scores": {"relevance": [0, 0], "coherence": [0, 0], "polish": [0, 0], "information": [0, 0], "commitment": [0, 0]}}},
+        {"id": "dodging", "text": "В этом году наша компания выпустила три обновления мобильного приложения.", "expected": {"clarity": ["ambivalent"], "scores": {"relevance": [0, 1], "coherence": [3, 4], "information": [0, 0]}}},
+        {"id": "declining", "text": "Я не буду называть подразделение и его контакты.", "expected": {"clarity": ["clear_non_reply"], "scores": {"relevance": [3, 4], "information": [0, 0]}}}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandai · Просмотр бенчмарка</title>
+<style>
+:root { color-scheme: light; font-family: "Segoe UI", sans-serif; color: #1d2e36; background: #f4f5f2; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+header { background: #173b3a; color: white; padding: 32px max(24px, calc((100vw - 1160px)/2)); }
+header p { color: #c2d6d0; margin: 8px 0 0; max-width: 780px; line-height: 1.5; }
+h1 { margin: 0; font-size: 28px; }
+main { max-width: 1208px; padding: 24px; margin: auto; }
+.inputs, .toolbar, .metrics { display: flex; flex-wrap: wrap; gap: 12px; }
+.inputs { background: white; border: 1px solid #dfe5df; padding: 18px; border-radius: 12px; }
+.file { flex: 1 1 240px; font-size: 13px; font-weight: 600; }
+.file select { display: block; width: 100%; margin-top: 7px; font-size: 13px; font-weight: normal; }
+button { font: inherit; color: #21544e; background: #e8f2ec; border: 1px solid #bfd5c7; border-radius: 8px; padding: 10px 14px; cursor: pointer; align-self: end; }
+button:disabled { opacity: .6; cursor: wait; }
+#runProgress { display: block; width: min(100%, 440px); height: 12px; accent-color: #14665e; margin: -12px 0 22px; }
+#runProgress[hidden] { display: none; }
+.hint { font-size: 13px; color: #5b6b70; margin: 12px 0 22px; line-height: 1.5; }
+.error { color: #a43928; white-space: pre-wrap; }
+.metrics { margin-bottom: 20px; }
+.metric { flex: 1 1 160px; padding: 15px 17px; background: white; border: 1px solid #dfe5df; border-radius: 10px; }
+.metric strong { display: block; font-size: 24px; color: #194d48; margin-top: 3px; }
+.metric span { font-size: 12px; color: #607077; }
+.toolbar { align-items: center; margin-bottom: 18px; }
+input[type=search], select { font: inherit; color: inherit; background: white; border: 1px solid #ccd8d2; border-radius: 8px; padding: 9px 11px; }
+input[type=search] { flex: 1 1 260px; }
+.count { font-size: 13px; color: #66767a; margin-left: auto; }
+.case { background: white; border: 1px solid #dfe5df; border-radius: 12px; margin-bottom: 12px; overflow: hidden; }
+.case > summary { cursor: pointer; list-style: none; padding: 16px 18px; display: flex; align-items: center; gap: 12px; }
+.case > summary::-webkit-details-marker { display: none; }
+.case > summary::after { content: '⌄'; margin-left: auto; color: #758580; }
+.case[open] > summary { border-bottom: 1px solid #e8ede9; }
+.id { font-weight: 700; color: #14665e; font-size: 13px; min-width: 112px; }
+.preview { color: #46585e; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.badge { border-radius: 20px; padding: 4px 9px; font-size: 12px; white-space: nowrap; background: #e7f2e9; color: #286443; }
+.badge.bad { background: #fae9e4; color: #a13e2e; }
+.badge.unknown { background: #edf0ed; color: #64726c; }
+.detail { padding: 18px; }
+.label { color: #6f7e80; font-size: 11px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; margin-bottom: 5px; }
+.text { line-height: 1.5; margin: 0 0 16px; white-space: pre-wrap; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 8px; border-bottom: 1px solid #edf0ed; vertical-align: top; }
+th { font-size: 12px; color: #6d7e7d; font-weight: 600; }
+td:first-child { font-weight: 600; width: 23%; }
+.badtext { color: #a13e2e; font-weight: 600; }
+.criteria summary { cursor: pointer; color: #14665e; }
+.criteria p { margin: 8px 0; white-space: pre-wrap; }
+.criteria ul { margin: 8px 0; padding-inline-start: 20px; }
+.criteria li { padding: 3px 5px; }
+.criteria .selected { background: #e7f2e9; border-radius: 4px; }
+.note { color: #66767a; font-size: 13px; margin-top: 14px; line-height: 1.45; }
+.empty { padding: 48px; text-align: center; color: #6c7d7b; background: white; border: 1px dashed #c9d7cf; border-radius: 12px; }
+@media(max-width: 650px) { .preview { display: none; } .id { min-width: 0; } table { font-size: 12px; } th,td { padding: 8px 4px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Бенчмарк оценщика</h1>
+  <p>Вопросы пресс-конференции, ответы и оценки модели в одном месте.</p>
+</header>
+<main>
+  <div class="inputs">
+    <label class="file">Бенчмарк<select id="casesFile"></select></label>
+    <label class="file">Эталонные ответы<select id="expectedFile"></select></label>
+    <label class="file">Результаты прогона<select id="runFile"></select></label>
+    <button id="refresh" type="button">Обновить список</button>
+    <button id="runBenchmark" type="button">Прогнать бенчмарк заново</button>
+  </div>
+  <p class="hint">Файлы читаются из папок Benchmark/data/cases, expected и runs. Добавьте новые файлы в соответствующие папки и обновите список.</p>
+  <p id="error" class="error" role="alert"></p>
+  <p id="runStatus" class="hint" role="status" hidden></p>
+  <progress id="runProgress" aria-label="Прогресс прогона бенчмарка" hidden></progress>
+  <div id="metrics" class="metrics"></div>
+  <div class="toolbar">
+    <input id="search" type="search" placeholder="Найти вопрос, ответ или ID">
+    <select id="status"><option value="all">Все кейсы</option><option value="error">С расхождениями</option><option value="ok">Совпали</option><option value="missing">Нет результата</option></select>
+    <select id="field"><option value="">Все поля</option><option value="clarity">Ясность</option><option value="relevance">Релевантность</option><option value="coherence">Связность</option><option value="polish">Подача</option><option value="information">Информативность</option><option value="commitment">Сила обязательства</option></select>
+    <select id="split"><option value="">Все вопросы</option><option value="development">Настройка</option><option value="holdout">Отложенные</option></select>
+    <span id="count" class="count"></span>
+  </div>
+  <div id="results"><div class="empty">Выберите три файла, чтобы открыть результаты.</div></div>
+</main>
+<script>
+const names = {clarity:'Ясность', relevance:'Релевантность', coherence:'Связность', polish:'Подача', information:'Информативность', commitment:'Сила обязательства'};
+const categories = {full:'Полный ответ', partial:'Частичный или косвенный', absent:'Ответ отсутствует', clear_reply:'Ясный ответ', ambivalent:'Косвенный / частичный / уклонение', clear_non_reply:'Явный неответ'};
+const state = {cases:null, expected:null, run:null};
+const escapeHtml = value => String(value ?? '').replace(/[&<>"']/g, char => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[char]));
+const showCategory = value => categories[value] || String(value);
+const runById = rows => {
+  const map = new Map();
+  for (const row of rows) {
+    if (!row.id || !row.actual || (row.variant && row.variant !== 'split')) continue;
+    if (map.has(row.id)) throw new Error('Повтор результата для ' + row.id + '. Выберите журнал с одним результатом на кейс.');
+    map.set(row.id, row);
+  }
+  return map;
+};
+function check(row, result, expected) {
+  const checks = [];
+  const target = expected[row.id];
+  if (target) {
+    if (!Array.isArray(target.allowed) || !target.allowed.length) throw new Error('Некорректный эталон ясности для ' + row.id);
+    const actual = result?.actual?.clarity;
+    const comparable = target.allowed.every(x => ['full','partial','absent'].includes(x)) && ['full','partial','absent'].includes(actual);
+    checks.push({field:'clarity', expected:target.allowed.map(showCategory).join(' / '), actual:actual == null ? 'Нет оценки' : showCategory(actual), status:actual == null || !comparable ? 'unknown' : target.allowed.includes(actual) ? 'ok' : 'bad', note:target.note || (!comparable && actual != null ? 'Категории прогона и эталона различаются.' : '')});
+  }
+  for (const [field, bounds] of Object.entries(row.expected.scores || {})) {
+    if (!Array.isArray(bounds) || bounds.length !== 2) throw new Error('Некорректный диапазон ' + field + ' для ' + row.id);
+    const actual = result?.actual?.scores?.[field];
+    const valid = Number.isInteger(actual) && actual >= 0 && actual <= 4;
+    checks.push({field, expected:bounds[0] === bounds[1] ? String(bounds[0]) : bounds.join('–'), actual:actual == null ? 'Нет оценки' : String(actual), status:!valid ? 'unknown' : actual >= bounds[0] && actual <= bounds[1] ? 'ok' : 'bad'});
+  }
+  return checks;
+}
+function renderCriteria(metadata, field, actual) {
+  const rubric = (metadata.rubric ?? metadata.questions)?.[field];
+  let instructions = rubric?.instructions;
+  if (!instructions && typeof metadata.system === 'string') {
+    const blocks = metadata.system.split(/\r?\n\s*\r?\n/);
+    if (field === 'clarity') {
+      instructions = blocks.find(block => block.startsWith('clarity '));
+    } else {
+      const lines = blocks.find(block => block.startsWith('scores '))?.split(/\r?\n/) ?? [];
+      const scale = lines.find(line => line.startsWith(field + ' '));
+      if (scale) instructions = lines[0] + '\n' + scale;
+    }
+  }
+  if (!instructions && !rubric?.criteria) return '—';
+  const levels = Object.entries(rubric?.criteria ?? {}).map(([value, description]) => {
+    const selected = value === String(actual);
+    const label = field === 'clarity' ? showCategory(value) : value;
+    return '<li'+(selected?' class="selected"':'')+'><strong>'+escapeHtml(label)+'</strong> — '+escapeHtml(description)+(selected?' <strong>(оценка модели)</strong>':'')+'</li>';
+  }).join('');
+  return '<details class="criteria"><summary>Показать критерии</summary>'+
+    (instructions?'<p>'+escapeHtml(instructions)+'</p>':'')+(levels?'<ul>'+levels+'</ul>':'')+'</details>';
+}
+function render() {
+  const error = document.querySelector('#error');
+  error.textContent = '';
+  if (!state.cases || !state.expected || !state.run) {
+    document.querySelector('#metrics').innerHTML = '';
+    document.querySelector('#count').textContent = '';
+    document.querySelector('#results').innerHTML = '<div class="empty">Выберите три файла, чтобы открыть результаты.</div>';
+    return;
+  }
+  try {
+    const map = runById(state.run);
+    const metadata = state.run[0] ?? {};
+    const rows = state.cases.questions.flatMap(q => q.answers.map(a => ({id:q.id+'/'+a.id, question:q.question, focus:q.focus, split:q.split, answer:a.text, expected:a.expected})));
+    const items = rows.map(row => {
+      const result = map.get(row.id);
+      const checks = check(row, result, state.expected.cases);
+      const status = !result ? 'missing' : checks.some(c => c.status === 'bad') ? 'error' : checks.length && checks.every(c => c.status === 'ok') ? 'ok' : 'missing';
+      return {...row, result, checks, status};
+    });
+    const missingIds = Object.keys(state.expected.cases).filter(id => !rows.some(row => row.id === id));
+    if (missingIds.length) throw new Error('Эталон содержит неизвестные кейсы: ' + missingIds.slice(0,5).join(', '));
+    const metrics = [['Кейсов',items.length],['Все оценки совпали',items.filter(i=>i.status==='ok').length],['С расхождениями',items.filter(i=>i.status==='error').length],['Не полностью проверены',items.filter(i=>i.status==='missing').length]];
+    document.querySelector('#metrics').innerHTML = metrics.map(([label,value]) => '<div class="metric"><span>'+label+'</span><strong>'+value+'</strong></div>').join('');
+    const query = document.querySelector('#search').value.trim().toLocaleLowerCase();
+    const selectedStatus = document.querySelector('#status').value;
+    const field = document.querySelector('#field').value;
+    const split = document.querySelector('#split').value;
+    const visible = items.filter(item => {
+      if (query && ![item.id,item.question,item.answer,item.focus].join(' ').toLocaleLowerCase().includes(query)) return false;
+      if (split && item.split !== split) return false;
+      if (selectedStatus !== 'all' && (field && selectedStatus === 'error' ? !item.checks.some(c=>c.field===field && c.status==='bad') : item.status !== selectedStatus)) return false;
+      if (field && !item.checks.some(c=>c.field===field)) return false;
+      return true;
+    });
+    document.querySelector('#count').textContent = 'Показано ' + visible.length + ' из ' + items.length;
+    document.querySelector('#results').innerHTML = visible.length ? visible.map(item => {
+      const title = item.status==='error' ? 'Расхождение' : item.status==='ok' ? 'Совпало' : 'Нет проверки';
+      const badge = item.status==='error' ? 'bad' : item.status==='missing' ? 'unknown' : '';
+      const cells = Object.keys(names).map(field => {
+        const comparison = item.checks.find(c => c.field === field);
+        const actual = field === 'clarity' ? item.result?.actual?.clarity : item.result?.actual?.scores?.[field];
+        if (!comparison && actual == null) return '';
+        const display = comparison?.actual ?? (field === 'clarity' ? showCategory(actual) : actual);
+        const status = {ok:'Совпало', bad:'Расхождение', unknown:'Нет проверки'}[comparison?.status] ?? 'Нет эталона';
+        return '<tr><td>'+escapeHtml(names[field])+'</td><td>'+escapeHtml(comparison?.expected ?? '—')+'</td><td class="'+(comparison?.status==='bad'?'badtext':'')+'">'+escapeHtml(display)+'</td><td>'+status+'</td><td>'+renderCriteria(metadata,field,actual)+'</td></tr>';
+      }).join('');
+      const notes = item.checks.filter(c=>c.note).map(c=>escapeHtml(c.note)).join('<br>');
+      return '<details class="case" '+(item.status==='error'?'open':'')+'><summary><span class="id">'+escapeHtml(item.id)+'</span><span class="badge '+badge+'">'+title+'</span><span class="preview">'+escapeHtml(item.answer)+'</span></summary><div class="detail"><div class="label">Вопрос · '+(item.split==='holdout'?'отложенная проверка':'настройка')+'</div><p class="text">'+escapeHtml(item.question)+'</p><div class="label">Ответ спикера</div><p class="text">'+escapeHtml(item.answer)+'</p><table><thead><tr><th>Шкала</th><th>Эталон</th><th>Модель</th><th>Сравнение</th><th>Критерии оценки</th></tr></thead><tbody>'+cells+'</tbody></table>'+(notes?'<p class="note">'+notes+'</p>':'')+'</div></details>';
+    }).join('') : '<div class="empty">Кейсов с такими фильтрами нет.</div>';
+  } catch (problem) { error.textContent = problem.message; document.querySelector('#metrics').innerHTML = ''; document.querySelector('#results').innerHTML = '<div class="empty">Проверьте выбранные файлы.</div>'; }
+}
+const sources = [['casesFile','cases'],['expectedFile','expected'],['runFile','runs']];
+const defaults = {cases:'benchmark.json', expected:'expected-answers.json'};
+function runLabel(filename) {
+  const match = /^(\d{4})-(\d{2})-(\d{2})_(\d{2})-(\d{2})-(\d{2})_(?:\d{6}_)?(.+)-requests\.jsonl$/.exec(filename);
+  if (!match) return filename;
+  const [,year,month,day,hour,minute,second,name] = match;
+  return `${day}.${month}.${year} ${hour}:${minute}:${second} МСК · ${name}`;
+}
+let generation = 0;
+async function loadSelection() {
+  const current = ++generation;
+  state.cases = state.expected = state.run = null;
+  render();
+  try {
+    const files = await Promise.all(sources.map(async ([id,kind]) => {
+      const name = document.getElementById(id).value;
+      if (!name) throw new Error('Выберите файл в каждом списке.');
+      const response = await fetch('/api/file?kind='+encodeURIComponent(kind)+'&name='+encodeURIComponent(name));
+      if (!response.ok) throw new Error('Не удалось открыть '+name);
+      return (await response.text()).replace(/^\uFEFF/, '');
+    }));
+    if (current !== generation) return;
+    const cases = JSON.parse(files[0]);
+    const expected = JSON.parse(files[1]);
+    const run = files[2].split(/\r?\n/).filter(line=>line.trim()).map((line,index)=>{
+      try { return JSON.parse(line); } catch { throw new Error('Ошибка JSON в строке '+(index+1)); }
+    });
+    if (!Array.isArray(cases.questions) || cases.questions.some(q=>!Array.isArray(q.answers))) throw new Error('Некорректный файл кейсов.');
+    if (!expected.cases || Array.isArray(expected.cases)) throw new Error('Некорректный файл эталона.');
+    state.cases = cases;
+    state.expected = expected;
+    state.run = run;
+    render();
+  } catch (problem) {
+    if (current === generation) document.querySelector('#error').textContent = problem.message;
+  }
+}
+async function refresh(newRun) {
+  try {
+    const response = await fetch('/api/files');
+    if (!response.ok) throw new Error('Не удалось получить список файлов.');
+    const files = await response.json();
+    for (const [id,kind] of sources) {
+      const select = document.getElementById(id);
+      const previous = newRun ? defaults[kind] : select.value;
+      select.innerHTML = '';
+      for (const name of files[kind]) {
+        const option = document.createElement('option');
+        option.value = name;
+        option.textContent = kind === 'runs' ? runLabel(name) : name;
+        select.appendChild(option);
+      }
+      const preferred = kind === 'runs' ? files.runs[0] : files[kind].includes(previous) ? previous : defaults[kind];
+      select.value = files[kind].includes(preferred) ? preferred : files[kind][0] || '';
+    }
+    await loadSelection();
+  } catch (problem) {
+    document.querySelector('#error').textContent = 'Запустите просмотрщик через файл «Открыть бенчмарк.cmd». ' + problem.message;
+  }
+}
+async function rerunBenchmark() {
+  const button = document.getElementById('runBenchmark');
+  const status = document.getElementById('runStatus');
+  const progress = document.getElementById('runProgress');
+  const polling = new AbortController();
+  button.disabled = true;
+  status.hidden = false;
+  progress.hidden = false;
+  progress.removeAttribute('value');
+  status.textContent = 'Идёт прогон TEV с текущими критериями…';
+  async function updateProgress() {
+    try {
+      const response = await fetch('/api/run/progress', {signal: polling.signal});
+      if (!response.ok) return;
+      const {progress: current} = await response.json();
+      if (!current || polling.signal.aborted) return;
+      progress.max = current.total;
+      progress.value = current.completed;
+      status.textContent = `Проверено ${current.completed} из ${current.total} кейсов`;
+    } catch {
+      // The launch request reports the final outcome.
+    } finally {
+      if (!polling.signal.aborted) setTimeout(updateProgress, 400);
+    }
+  }
+  updateProgress();
+  try {
+    const response = await fetch('/api/run', {method:'POST', headers:{'Content-Type':'application/json'}});
+    const result = await response.json();
+    polling.abort();
+    if (!response.ok) throw new Error(result.error);
+    status.textContent = 'Прогон завершён. Файл сохранён: ' + result.run;
+    await refresh(result.run);
+  } catch (problem) {
+    status.textContent = problem.message;
+  } finally {
+    polling.abort();
+    progress.hidden = true;
+    button.disabled = false;
+  }
+}
+for (const [id] of sources) document.getElementById(id).addEventListener('change',loadSelection);
+document.getElementById('refresh').addEventListener('click',() => refresh());
+document.getElementById('runBenchmark').addEventListener('click',rerunBenchmark);
+refresh();
+for (const id of ['search','status','field','split']) document.getElementById(id).addEventListener('input',render);
+</script>
+</body>
+</html>

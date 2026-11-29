@@ -1,0 +1,456 @@
+{
+  "description": "Ручное уточнение эталона ясности для Tev1 v2. partial — частичный или косвенный ответ; absent — нет ответа по существу; full — прямой полный ответ. Пограничные случаи допускают несколько категорий.",
+  "cases": {
+    "q01/yes": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q01/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q01/conditional": {
+      "allowed": [
+        "partial",
+        "full"
+      ],
+      "note": "Условное обещание: допускаются частичный и полный ответ, как в исходной разметке."
+    },
+    "q01/implicit": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q01/general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q01/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q01/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q01/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q02/yes": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q02/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q02/conditional": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q02/open": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q02/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q02/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q03/yes": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q03/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q03/implicit": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q03/general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q03/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q03/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q04/yes": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q04/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q04/implicit": {
+      "allowed": [
+        "partial",
+        "full"
+      ],
+      "note": "Полученные учётные записи косвенно подтверждают доступ, но могут считаться прямым сообщением."
+    },
+    "q04/dodging": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q04/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q04/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q05/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q05/permit_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q05/reviewer_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q05/general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q05/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q05/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q06/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q06/count_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q06/rough": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q06/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q06/polished_general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q06/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q07/promise": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q07/third_party_date": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q07/general": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q07/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q07/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q07/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q08/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q08/budget_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q08/paid_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q08/general": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q08/dodging": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q08/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q09/explicit": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q09/general": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q09/implicit": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q09/dodging": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q09/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q09/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q10/professional": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q10/rude": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q10/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q10/general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q10/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q10/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q11/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q11/contradiction": {
+      "allowed": [
+        "partial",
+        "absent"
+      ],
+      "note": "Указаны и отменены способ и срок: допускаются частичный ответ и отсутствие ясного ответа."
+    },
+    "q11/channel_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q11/general": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q11/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q12/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q12/one_measure": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q12/generic": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q12/polished_evasion": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q12/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q12/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q13/yes": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q13/no": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q13/implicit": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q13/deflection": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q13/declining": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q13/clarification": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q14/commit": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q14/reported_plan": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q14/auditor_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q14/general": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q14/ignorance": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q14/rough_delivery": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q15/full": {
+      "allowed": [
+        "full"
+      ]
+    },
+    "q15/department_only": {
+      "allowed": [
+        "partial"
+      ]
+    },
+    "q15/dodging": {
+      "allowed": [
+        "absent"
+      ]
+    },
+    "q15/declining": {
+      "allowed": [
+        "absent"
+      ]
+    }
+  }
+}

@@ -1,0 +1,62 @@
+[gd_scene format=3 uid="uid://c62bra6kastlc"]
+
+[ext_resource type="Script" uid="uid://mbdjvwsbf2ns" path="res://scenes/StartScreen.cs" id="1_tx5wa"]
+
+[node name="StartScreen" type="Control" unique_id=132332139]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_tx5wa")
+
+[node name="Margin" type="MarginContainer" parent="." unique_id=1610491603]
+layout_mode = 0
+anchor_right = 1.0
+anchor_bottom = 1.0
+theme_override_constants/margin_left = 24
+theme_override_constants/margin_top = 24
+theme_override_constants/margin_right = 24
+theme_override_constants/margin_bottom = 24
+
+[node name="Panel" type="VBoxContainer" parent="Margin" unique_id=1449219234]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="Title" type="Label" parent="Margin/Panel" unique_id=1041021375]
+layout_mode = 2
+theme_override_font_sizes/font_size = 28
+text = "Sandai"
+
+[node name="Scroll" type="ScrollContainer" parent="Margin/Panel"]
+layout_mode = 2
+size_flags_vertical = 3
+horizontal_scroll_mode = 0
+
+[node name="Content" type="Label" parent="Margin/Panel/Scroll"]
+layout_mode = 2
+size_flags_horizontal = 3
+autowrap_mode = 3
+
+[node name="Response" type="TextEdit" parent="Margin/Panel" unique_id=364797313]
+visible = false
+layout_mode = 2
+size_flags_vertical = 3
+size_flags_stretch_ratio = 2.0
+placeholder_text = "Ваш ответ"
+wrap_mode = 1
+
+[node name="Counter" type="Label" parent="Margin/Panel"]
+visible = false
+layout_mode = 2
+horizontal_alignment = 2
+
+[node name="Action" type="Button" parent="Margin/Panel"]
+layout_mode = 2
+text = "Новая игра"
+
+[node name="Restart" type="Button" parent="Margin/Panel"]
+visible = false
+layout_mode = 2
+text = "Начать заново"

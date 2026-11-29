@@ -1,0 +1,26 @@
+# Godot cache and generated translations
+/.godot/
+*.translation
+
+# Windows exports and local export templates
+/build/
+/export_templates/
+/output/
+
+# Local workstation instructions and archived experiments
+/AGENTS.md
+/.local-archive/
+
+# Python bytecode
+__pycache__/
+
+# .NET build outputs and Visual Studio user files
+bin/
+obj/
+.vs/
+*.csproj.user
+*.suo
+
+# Windows Explorer metadata
+Thumbs.db
+Desktop.ini
